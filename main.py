@@ -132,4 +132,17 @@ Use clear headings and bullet points.
         "answers": answers_text or "No answers provided."
     })
 
+
     return {"report": response.content.replace("\n", "<br>")}
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://skill-sync-frontend-kappa.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
